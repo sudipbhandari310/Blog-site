@@ -11,7 +11,7 @@ export const register = async (req, res) => {
       "INSERT INTO users (username, email, password) VALUES ($1, $2, $3) RETURNING id, username, email",
       [username, email, hashedPassword]
     );
-
+    console.log(result);
     res.status(201).json({ user: result.rows[0] });
   } catch (error) {
     res.status(500).json({ message: error.message });
